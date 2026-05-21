@@ -1,0 +1,281 @@
+───────────────────────────────────────────────────────────────────
+  TEST 1 — Crear un STUDENT amb perfil acadèmic
+───────────────────────────────────────────────────────────────────
+  Mètode:   POST
+  URL:      http://localhost:8081/api/users
+  Body (JSON):
+
+  {
+    "firstName": "Ana",
+    "lastName": "Garcia",
+    "email": "ana.garcia@test.com",
+    "username": "anag",
+    "password": "1234",
+    "role": "STUDENT",
+    "grade": "2n DAM",
+    "course": "2024-2025",
+    "observations": "Alumna nova"
+  }
+
+  Resposta esperada:  201 CREATED
+  Comprovar:          retorna l'usuari amb "id" generat per Mongo
+                      i "academicProfile" amb les dades del curs.
+  >>> APUNTA'T L'ID que et retorna — el faràs servir després.
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 2 — Crear un TEACHER (sense perfil acadèmic)
+───────────────────────────────────────────────────────────────────
+  Mètode:   POST
+  URL:      http://localhost:8081/api/users
+  Body (JSON):
+
+  {
+    "firstName": "Marc",
+    "lastName": "Puig",
+    "email": "marc.puig@test.com",
+    "username": "marcp",
+    "password": "1234",
+    "role": "TEACHER"
+  }
+
+  Resposta esperada:  201 CREATED
+  Comprovar:          "academicProfile" ha de ser null al body.
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 3 — Crear un FAMILIAR
+───────────────────────────────────────────────────────────────────
+  Mètode:   POST
+  URL:      http://localhost:8081/api/users
+  Body (JSON):
+
+  {
+    "firstName": "Laura",
+    "lastName": "Martinez",
+    "email": "laura.m@test.com",
+    "username": "lauram",
+    "password": "1234",
+    "role": "FAMILIAR"
+  }
+
+  Resposta esperada:  201 CREATED
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 4 — Crear un segon STUDENT (per després filtrar)
+───────────────────────────────────────────────────────────────────
+  Mètode:   POST
+  URL:      http://localhost:8081/api/users
+  Body (JSON):
+
+  {
+    "firstName": "Joan",
+    "lastName": "Vidal",
+    "email": "joan.vidal@test.com",
+    "username": "joanv",
+    "password": "1234",
+    "role": "STUDENT",
+    "grade": "1r DAM",
+    "course": "2024-2025",
+    "observations": ""
+  }
+
+  Resposta esperada:  201 CREATED
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 5 — Llistar TOTS els usuaris
+───────────────────────────────────────────────────────────────────
+  Mètode:   GET
+  URL:      http://localhost:8081/api/users
+  Body:     (cap)
+
+  Resposta esperada:  200 OK
+  Comprovar:          array amb els 4 usuaris creats.
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 6 — Buscar usuari per ID
+───────────────────────────────────────────────────────────────────
+  Mètode:   GET
+  URL:      http://localhost:8081/api/users/{id}
+            (substitueix {id} per l'ID del TEST 1)
+  Body:     (cap)
+
+  Resposta esperada:  200 OK
+  Comprovar:          retorna l'Ana Garcia amb el seu perfil.
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 7 — Filtrar per rol STUDENT
+───────────────────────────────────────────────────────────────────
+  Mètode:   GET
+  URL:      http://localhost:8081/api/users/role/STUDENT
+  Body:     (cap)
+
+  Resposta esperada:  200 OK
+  Comprovar:          només Ana i Joan (els 2 estudiants).
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 8 — Filtrar per rol TEACHER
+───────────────────────────────────────────────────────────────────
+  Mètode:   GET
+  URL:      http://localhost:8081/api/users/role/TEACHER
+  Body:     (cap)
+
+  Resposta esperada:  200 OK
+  Comprovar:          només el Marc Puig.
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 9 — Filtrar per rol FAMILIAR
+───────────────────────────────────────────────────────────────────
+  Mètode:   GET
+  URL:      http://localhost:8081/api/users/role/FAMILIAR
+  Body:     (cap)
+
+  Resposta esperada:  200 OK
+  Comprovar:          només la Laura Martinez.
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 10 — Buscar per username
+───────────────────────────────────────────────────────────────────
+  Mètode:   GET
+  URL:      http://localhost:8081/api/users/username/anag
+  Body:     (cap)
+
+  Resposta esperada:  200 OK
+  Comprovar:          retorna l'Ana Garcia.
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 11 — Actualitzar un usuari (PUT)
+───────────────────────────────────────────────────────────────────
+  Mètode:   PUT
+  URL:      http://localhost:8081/api/users/{id}
+            (substitueix {id} per l'ID del TEST 1)
+  Body (JSON):
+
+  {
+    "firstName": "Ana Maria",
+    "lastName": "Garcia Lopez",
+    "email": "ana.garcia@test.com",
+    "username": "anag",
+    "password": "novaPass",
+    "role": "STUDENT",
+    "grade": "2n DAM",
+    "course": "2024-2025",
+    "observations": "Alumna actualitzada"
+  }
+
+  Resposta esperada:  200 OK
+  Comprovar:          firstName ara és "Ana Maria"
+                      lastName ara és "Garcia Lopez"
+                      observations és "Alumna actualitzada"
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 12 — Esborrar un usuari (DELETE)
+───────────────────────────────────────────────────────────────────
+  Mètode:   DELETE
+  URL:      http://localhost:8081/api/users/{id}
+            (substitueix {id} per l'ID del TEST 3 - la Laura)
+  Body:     (cap)
+
+  Resposta esperada:  204 NO CONTENT
+  Comprovar:          fer GET /api/users — la Laura ja no hi és.
+
+
+═══════════════════════════════════════════════════════════════════
+  TESTS DE CASOS D'ERROR (importants per la rúbrica)
+═══════════════════════════════════════════════════════════════════
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 13 — GET amb ID inexistent  →  404
+───────────────────────────────────────────────────────────────────
+  Mètode:   GET
+  URL:      http://localhost:8081/api/users/000000000000000000000000
+
+  Resposta esperada:  404 NOT FOUND
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 14 — GET per username inexistent  →  404
+───────────────────────────────────────────────────────────────────
+  Mètode:   GET
+  URL:      http://localhost:8081/api/users/username/usuari_que_no_existeix
+
+  Resposta esperada:  404 NOT FOUND
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 15 — POST amb email duplicat  →  409
+───────────────────────────────────────────────────────────────────
+  Mètode:   POST
+  URL:      http://localhost:8081/api/users
+  Body (JSON):
+
+  {
+    "firstName": "Duplicat",
+    "lastName": "Test",
+    "email": "ana.garcia@test.com",
+    "username": "altre_username",
+    "password": "1234",
+    "role": "STUDENT"
+  }
+
+  Resposta esperada:  409 CONFLICT
+  (perquè l'email ja existeix per l'Ana del TEST 1)
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 16 — PUT amb ID inexistent  →  404
+───────────────────────────────────────────────────────────────────
+  Mètode:   PUT
+  URL:      http://localhost:8081/api/users/000000000000000000000000
+  Body:     (qualsevol UserRequestDTO vàlid)
+
+  Resposta esperada:  404 NOT FOUND
+
+
+───────────────────────────────────────────────────────────────────
+  TEST 17 — DELETE amb ID inexistent  →  404
+───────────────────────────────────────────────────────────────────
+  Mètode:   DELETE
+  URL:      http://localhost:8081/api/users/000000000000000000000000
+
+  Resposta esperada:  404 NOT FOUND
+
+
+═══════════════════════════════════════════════════════════════════
+  VERIFICACIÓ FINAL A MONGO EXPRESS
+═══════════════════════════════════════════════════════════════════
+
+  1. Obrir:  http://localhost:8082
+  2. Login:  mongoexpressuser / mongoexpresspass
+  3. Entrar a la base de dades  "projecte3_db"
+  4. Obrir la col·lecció  "users"
+  5. Comprovar:
+       - Els documents creats existeixen.
+       - L'AcademicProfile està EMBEGUT (no és una referència).
+       - L'_id és un String hexadecimal.
+       - Hi ha un índex únic per email i un altre per username.
+
+
+═══════════════════════════════════════════════════════════════════
+  RESUM DE TOTS ELS ENDPOINTS
+═══════════════════════════════════════════════════════════════════
+
+  GET    /api/users                       Llista tots
+  GET    /api/users/{id}                  Buscar per ID
+  GET    /api/users/role/{role}           Filtrar per rol
+  GET    /api/users/username/{username}   Buscar per username
+  POST   /api/users                       Crear nou
+  PUT    /api/users/{id}                  Actualitzar
+  DELETE /api/users/{id}                  Esborrar
+
+  Rols vàlids:   TEACHER  |  STUDENT  |  FAMILIAR

@@ -9,24 +9,13 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
-/**
- * Component encarregat de convertir entre el document User i els seus DTOs.
- *
- * @Component fa que Spring el gestioni com un bean i el pugui injectar al Service.
- *
- * Regles bàsiques:
- * - El Mapper s'usa des del Service, mai des del Controller.
- * - El Controller sempre treballa amb DTOs.
- * - El Repository sempre treballa amb entitats (User).
- */
+
 @Component
 public class UserMapper {
 
     /**
      * Converteix un document User a UserResponseDTO.
      *
-     * @param user el document de MongoDB
-     * @return el DTO de resposta, o null si l'entrada és null
      */
     public UserResponseDTO toDto(User user) {
         // Null-safe: si l'usuari és null, retornem null sense llançar excepció

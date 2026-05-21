@@ -31,7 +31,6 @@ public class UserService {
      * Retorna tots els usuaris de la col·lecció.
      * Usa findAll() heretat de MongoRepository.
      *
-     * @return llista de UserResponseDTO (pot estar buida si no hi ha usuaris)
      */
     public List<UserResponseDTO> findAll() {
         // findAll() retorna List<User> — la convertim a List<UserResponseDTO>
@@ -44,8 +43,6 @@ public class UserService {
     /**
      * Retorna l'usuari amb l'ID indicat.
      *
-     * @param id l'identificador String de MongoDB
-     * @return UserResponseDTO si existeix, null si no existeix
      */
     public UserResponseDTO findById(String id) {
         // findById() retorna Optional<User>
@@ -57,8 +54,6 @@ public class UserService {
     /**
      * Retorna tots els usuaris amb el rol indicat.
      *
-     * @param role el rol a filtrar (TEACHER, STUDENT o FAMILIAR)
-     * @return llista de UserResponseDTO filtrada per rol
      */
     public List<UserResponseDTO> findByRole(Role role) {
         return userRepository.findByRole(role)
@@ -70,8 +65,6 @@ public class UserService {
     /**
      * Retorna l'usuari amb el username indicat.
      *
-     * @param username el nom d'usuari a buscar
-     * @return UserResponseDTO si existeix, null si no existeix
      */
     public UserResponseDTO findByUsername(String username) {
         Optional<User> user = userRepository.findByUsername(username);
@@ -82,8 +75,6 @@ public class UserService {
      * Crea un nou usuari a MongoDB.
      * Verifica que l'email no estigui ja en ús abans de crear.
      *
-     * @param request el DTO amb les dades del nou usuari
-     * @return UserResponseDTO amb l'id generat per MongoDB, o null si l'email ja existeix
      */
     public UserResponseDTO create(UserRequestDTO request) {
         // Verificar que l'email no existeixi ja a la col·lecció
@@ -107,9 +98,6 @@ public class UserService {
      * Actualitza un usuari existent.
      * Respecta el dataCreated original (no el sobreescriu).
      *
-     * @param id      l'id de l'usuari a actualitzar
-     * @param request el DTO amb les noves dades
-     * @return UserResponseDTO actualitzat, o null si l'usuari no existeix
      */
     public UserResponseDTO update(String id, UserRequestDTO request) {
         // Verificar que l'usuari existeix
@@ -140,8 +128,6 @@ public class UserService {
     /**
      * Esborra l'usuari amb l'id indicat.
      *
-     * @param id l'id de l'usuari a esborrar
-     * @return true si s'ha esborrat, false si no existia
      */
     public boolean delete(String id) {
         // Verificar que l'usuari existeix abans d'esborrar

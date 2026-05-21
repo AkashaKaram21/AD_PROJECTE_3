@@ -26,7 +26,6 @@ public class UserController {
      * GET /api/users
      * Retorna la llista de tots els usuaris.
      *
-     * @return 200 OK amb la llista de UserResponseDTO
      */
     @GetMapping
     public ResponseEntity<List<UserResponseDTO>> findAll() {
@@ -38,8 +37,6 @@ public class UserController {
      * GET /api/users/{id}
      * Retorna un usuari per l'ID de MongoDB.
      *
-     * @param id l'identificador String de MongoDB
-     * @return 200 OK amb el UserResponseDTO, o 404 NOT FOUND si no existeix
      */
     @GetMapping("/{id}")
     public ResponseEntity<UserResponseDTO> findById(@PathVariable String id) {
@@ -55,8 +52,6 @@ public class UserController {
      * GET /api/users/role/{role}
      * Filtra els usuaris per rol (TEACHER, STUDENT o FAMILIAR).
      *
-     * @param role el rol a filtrar
-     * @return 200 OK amb la llista d'usuaris amb aquell rol
      */
     @GetMapping("/role/{role}")
     public ResponseEntity<List<UserResponseDTO>> findByRole(@PathVariable Role role) {
@@ -68,8 +63,6 @@ public class UserController {
      * GET /api/users/username/{username}
      * Busca un usuari pel seu nom d'usuari.
      *
-     * @param username el nom d'usuari a buscar
-     * @return 200 OK amb el UserResponseDTO, o 404 NOT FOUND si no existeix
      */
     @GetMapping("/username/{username}")
     public ResponseEntity<UserResponseDTO> findByUsername(@PathVariable String username) {
@@ -85,9 +78,6 @@ public class UserController {
      * POST /api/users
      * Crea un nou usuari.
      *
-     * @param request el DTO amb les dades del nou usuari (body JSON)
-     * @return 201 CREATED amb el UserResponseDTO (inclou l'id generat per Mongo),
-     *         o 409 CONFLICT si l'email ja existeix
      */
     @PostMapping
     public ResponseEntity<UserResponseDTO> create(@RequestBody UserRequestDTO request) {
@@ -104,9 +94,6 @@ public class UserController {
      * PUT /api/users/{id}
      * Actualitza un usuari existent.
      *
-     * @param id      l'id de l'usuari a actualitzar
-     * @param request el DTO amb les noves dades (body JSON)
-     * @return 200 OK amb el UserResponseDTO actualitzat, o 404 NOT FOUND si no existeix
      */
     @PutMapping("/{id}")
     public ResponseEntity<UserResponseDTO> update(@PathVariable String id,
@@ -122,8 +109,6 @@ public class UserController {
      * DELETE /api/users/{id}
      * Esborra un usuari per ID.
      *
-     * @param id l'id de l'usuari a esborrar
-     * @return 204 NO CONTENT si s'ha esborrat, o 404 NOT FOUND si no existia
      */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable String id) {

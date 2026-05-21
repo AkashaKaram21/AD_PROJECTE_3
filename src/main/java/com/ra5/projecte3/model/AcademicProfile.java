@@ -1,12 +1,5 @@
 package com.ra5.projecte3.model;
 
-/**
- * Classe que representa el perfil acadèmic d'un usuari.
- *
- * IMPORTANT: Aquesta classe NO porta @Document perquè no és una col·lecció independent.
- * S'embeu directament dins del document User a MongoDB.
- * Quan Mongo guarda un User, serialitza aquest objecte com a subobjecte JSON aniuat.
- */
 public class AcademicProfile {
 
     // Curs o nivell acadèmic. Ex: "2n DAM"
